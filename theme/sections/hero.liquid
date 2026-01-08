@@ -1,0 +1,127 @@
+<div class="hero">
+  {%- if section.settings.video_url != blank -%}
+    <div class="hero__video-wrapper">
+      <video class="hero__video" autoplay muted loop playsinline>
+        <source src="{{ section.settings.video_url }}" type="video/mp4">
+      </video>
+      <div class="hero__video-overlay"></div>
+    </div>
+  {%- elsif section.settings.image != blank -%}
+    <div class="hero__media">
+      <img
+        srcset="{%- if section.settings.image.width >= 375 -%}{{ section.settings.image | image_url: width: 375 }} 375w,{%- endif -%}
+                {%- if section.settings.image.width >= 750 -%}{{ section.settings.image | image_url: width: 750 }} 750w,{%- endif -%}
+                {%- if section.settings.image.width >= 1100 -%}{{ section.settings.image | image_url: width: 1100 }} 1100w,{%- endif -%}
+                {%- if section.settings.image.width >= 1500 -%}{{ section.settings.image | image_url: width: 1500 }} 1500w,{%- endif -%}
+                {{ section.settings.image | image_url }} {{ section.settings.image.width }}w"
+        src="{{ section.settings.image | image_url: width: 1500 }}"
+        sizes="100vw"
+        alt="{{ section.settings.image.alt | escape }}"
+        loading="eager"
+        width="{{ section.settings.image.width }}"
+        height="{{ section.settings.image.height }}"
+      >
+      <div class="hero__video-overlay"></div>
+    </div>
+  {%- endif -%}
+  
+  <div class="hero__content page-width">
+    <div class="hero__text-wrapper">
+      {%- if section.settings.heading != blank -%}
+        <h1 class="hero__heading h0">
+          {{ section.settings.heading | escape }}
+        </h1>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="hero__text rte">
+          {{ section.settings.text }}
+        </div>
+      {%- endif -%}
+      {%- if section.settings.button_label_1 != blank -%}
+        <div class="hero__buttons">
+          <a{% if section.settings.button_link_1 == blank %} role="link" aria-disabled="true"{% else %} href="{{ section.settings.button_link_1 }}"{% endif %} class="button">
+            {{ section.settings.button_label_1 | escape }}
+          </a>
+        </div>
+      {%- endif -%}
+      {%- if section.settings.show_trust_signals -%}
+        <div class="hero__trust-signals">
+          {%- if section.settings.trust_signal_1 != blank -%}
+            <span>{{ section.settings.trust_signal_1 | escape }}</span>
+          {%- endif -%}
+          {%- if section.settings.trust_signal_2 != blank -%}
+            <span>{{ section.settings.trust_signal_2 | escape }}</span>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Hero",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "video_url",
+      "label": "Video URL (MP4)",
+      "info": "Upload video to Files and paste URL here. Shows macro shot of bubbles."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Fallback Image",
+      "info": "Used if video is not provided"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Cellular Hydration, Evolved.",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "default": "<p>Experience the power of molecular hydrogen for enhanced hydration and wellness.</p>",
+      "label": "Description"
+    },
+    {
+      "type": "text",
+      "id": "button_label_1",
+      "default": "Shop the Bottle",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link_1",
+      "label": "Button link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_trust_signals",
+      "default": true,
+      "label": "Show trust signals"
+    },
+    {
+      "type": "text",
+      "id": "trust_signal_1",
+      "default": "Australian Owned",
+      "label": "Trust Signal 1"
+    },
+    {
+      "type": "text",
+      "id": "trust_signal_2",
+      "default": "30-Day Money Back Guarantee",
+      "label": "Trust Signal 2"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,10 @@
+{% section 'product-gallery' %}
+{% section 'product-form' %}
+{% section 'product-recommendations' %}
+
+<script type="application/json" id="ProductJson-{{ product.id }}">
+  {{ product | json }}
+</script>
+
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+

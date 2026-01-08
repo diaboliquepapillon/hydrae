@@ -1,0 +1,68 @@
+<div class="blog page-width">
+  <div class="blog__header">
+    <h1 class="blog__heading h1">{{ blog.title }}</h1>
+    {%- if blog.description != blank -%}
+      <div class="blog__description rte">
+        {{ blog.description }}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="blog__articles">
+    {%- if blog.articles.size > 0 -%}
+      <ul class="grid grid--1-col grid--2-col-tablet grid--3-col-desktop" role="list">
+        {%- for article in blog.articles -%}
+          <li class="grid__item">
+            <article class="article-card">
+              {%- if article.image -%}
+                <div class="article-card__image">
+                  <a href="{{ article.url }}" class="article-card__link" aria-hidden="true" tabindex="-1">
+                    <img
+                      srcset="{%- if article.image.width >= 165 -%}{{ article.image | image_url: width: 165 }} 165w,{%- endif -%}
+                              {%- if article.image.width >= 330 -%}{{ article.image | image_url: width: 330 }} 330w,{%- endif -%}
+                              {%- if article.image.width >= 535 -%}{{ article.image | image_url: width: 535 }} 535w,{%- endif -%}
+                              {%- if article.image.width >= 750 -%}{{ article.image | image_url: width: 750 }} 750w,{%- endif -%}
+                              {{ article.image | image_url }} {{ article.image.width }}w"
+                      src="{{ article.image | image_url: width: 535 }}"
+                      sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 3 }}px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 40px) / 1)"
+                      alt="{{ article.image.alt | escape }}"
+                      loading="lazy"
+                      width="{{ article.image.width }}"
+                      height="{{ article.image.height }}"
+                    >
+                  </a>
+                </div>
+              {%- endif -%}
+              <div class="article-card__content">
+                <h2 class="article-card__heading h3">
+                  <a href="{{ article.url }}" class="full-unstyled-link">
+                    {{ article.title | escape }}
+                  </a>
+                </h2>
+                <div class="article-card__meta">
+                  {%- if article.author != blank -%}
+                    <span class="article-card__author">{{ article.author }}</span>
+                  {%- endif -%}
+                  <span class="article-card__date">{{ article.published_at | date: format: 'date' }}</span>
+                </div>
+                {%- if article.excerpt != blank -%}
+                  <div class="article-card__excerpt rte">
+                    {{ article.excerpt }}
+                  </div>
+                {%- endif -%}
+                <a href="{{ article.url }}" class="article-card__link button button--secondary">
+                  {{ 'blogs.article.read_more' | t }}
+                </a>
+              </div>
+            </article>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <div class="blog__empty">
+        <p class="blog__empty-text">{{ 'blogs.article.no_articles' | t }}</p>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+

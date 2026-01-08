@@ -1,0 +1,135 @@
+<div class="product-showcase">
+  <div class="page-width">
+    <div class="product-showcase__container">
+      {%- if section.settings.heading != blank -%}
+        <div class="product-showcase__header" style="text-align: center; margin-bottom: 6rem;">
+          <h2 class="h2" style="color: rgb(var(--color-clinical-blue));">{{ section.settings.heading | escape }}</h2>
+        </div>
+      {%- endif -%}
+
+      <div class="product-showcase__image-wrapper">
+        {%- if section.settings.product_image != blank -%}
+          <img
+            srcset="{%- if section.settings.product_image.width >= 375 -%}{{ section.settings.product_image | image_url: width: 375 }} 375w,{%- endif -%}
+                    {%- if section.settings.product_image.width >= 750 -%}{{ section.settings.product_image | image_url: width: 750 }} 750w,{%- endif -%}
+                    {%- if section.settings.product_image.width >= 1100 -%}{{ section.settings.product_image | image_url: width: 1100 }} 1100w,{%- endif -%}
+                    {%- if section.settings.product_image.width >= 1500 -%}{{ section.settings.product_image | image_url: width: 1500 }} 1500w,{%- endif -%}
+                    {{ section.settings.product_image | image_url }} {{ section.settings.product_image.width }}w"
+            src="{{ section.settings.product_image | image_url: width: 1500 }}"
+            sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width }}px, 100vw"
+            alt="{{ section.settings.product_image.alt | escape }}"
+            loading="lazy"
+            width="{{ section.settings.product_image.width }}"
+            height="{{ section.settings.product_image.height }}"
+            class="product-showcase__image"
+          >
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+
+        <div class="product-showcase__hotspots">
+          {%- for block in section.blocks -%}
+            <div class="product-showcase__hotspot" style="top: {{ block.settings.position_top }}%; left: {{ block.settings.position_left }}%;" {{ block.shopify_attributes }}>
+              <div class="product-showcase__hotspot-label">{{ block.settings.label }}</div>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product Feature Showcase",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Advanced Technology, Simple Design",
+      "label": "Heading"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "Product Image (Cutaway View)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature Hotspot",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "default": "SPE/PEM Technology",
+          "label": "Feature Label"
+        },
+        {
+          "type": "range",
+          "id": "position_top",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 30,
+          "unit": "%",
+          "label": "Vertical Position"
+        },
+        {
+          "type": "range",
+          "id": "position_left",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50,
+          "unit": "%",
+          "label": "Horizontal Position"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Feature Showcase",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "label": "SPE/PEM Technology",
+            "position_top": 25,
+            "position_left": 30
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "label": "Borosilicate Glass Body",
+            "position_top": 50,
+            "position_left": 50
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "label": "Self-Cleaning Mode",
+            "position_top": 70,
+            "position_left": 40
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "label": "Exhaust Vent for Chlorine",
+            "position_top": 80,
+            "position_left": 60
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

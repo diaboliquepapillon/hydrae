@@ -1,0 +1,62 @@
+<div class="card-wrapper">
+  <div class="card card--{{ settings.card_style }}{% if product.featured_media == nil %} card--text-only card--soft{% endif %}{% if product.featured_media != nil and settings.card_style == 'card' %} color-{{ settings.card_color_scheme }} gradient{% endif %}">
+    <div class="card__inner {% if settings.card_style == 'standard' %}color-{{ settings.card_color_scheme }} gradient{% endif %}{% if product.featured_media or settings.card_style == 'standard' %} ratio{% endif %}" style="--ratio-percent: 100%;">
+      {%- if product.featured_media -%}
+        <div class="card__media">
+          <div class="media media--transparent media--hover-effect">
+            <img
+              srcset="{%- if product.featured_media.width >= 165 -%}{{ product.featured_media | image_url: width: 165 }} 165w,{%- endif -%}
+                      {%- if product.featured_media.width >= 330 -%}{{ product.featured_media | image_url: width: 330 }} 330w,{%- endif -%}
+                      {%- if product.featured_media.width >= 535 -%}{{ product.featured_media | image_url: width: 535 }} 535w,{%- endif -%}
+                      {%- if product.featured_media.width >= 750 -%}{{ product.featured_media | image_url: width: 750 }} 750w,{%- endif -%}
+                      {%- if product.featured_media.width >= 1000 -%}{{ product.featured_media | image_url: width: 1000 }} 1000w,{%- endif -%}
+                      {%- if product.featured_media.width >= 1500 -%}{{ product.featured_media | image_url: width: 1500 }} 1500w,{%- endif -%}
+                      {{ product.featured_media | image_url }} {{ product.featured_media.width }}w"
+              src="{{ product.featured_media | image_url: width: 535 }}"
+              sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+              alt="{{ product.featured_media.alt | escape }}"
+              class="motion-reduce"
+              loading="lazy"
+              width="{{ product.featured_media.width }}"
+              height="{{ product.featured_media.height }}"
+            >
+          </div>
+        </div>
+      {%- endif -%}
+      <div class="card__content">
+        <div class="card__information">
+          <h3 class="card__heading">
+            <a href="{{ product.url }}" id="CardLink-{{ section_id }}-{{ product.id }}" class="full-unstyled-link" aria-labelledby="CardLink-{{ section_id }}-{{ product.id }} CardTitle-{{ section_id }}-{{ product.id }}">
+              {{ product.title | escape }}
+            </a>
+          </h3>
+        </div>
+        <div class="card__badge {{ settings.badge_position }}">
+          {%- if product.available == false -%}
+            <span class="badge badge--bottom-left color-{{ settings.sold_out_badge_color_scheme }}">{{ 'products.product.sold_out' | t }}</span>
+          {%- elsif product.compare_at_price > product.price and product.available -%}
+            <span class="badge badge--bottom-left color-{{ settings.sale_badge_color_scheme }}">{{ 'products.product.on_sale' | t }}</span>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+    <div class="card__content">
+      <div class="card__information">
+        <h3 class="card__heading{% if product.featured_media or settings.card_style == 'standard' %} h5{% endif %}">
+          <a href="{{ product.url }}" id="CardLink-{{ section_id }}-{{ product.id }}" class="full-unstyled-link" aria-labelledby="CardLink-{{ section_id }}-{{ product.id }} CardTitle-{{ section_id }}-{{ product.id }}">
+            {{ product.title | escape }}
+          </a>
+        </h3>
+        <div class="card-information">
+          {%- if show_vendor -%}
+            <span class="visually-hidden">{{ 'accessibility.vendor' | t }}</span>
+            <div class="caption-with-letter-spacing light">{{ product.vendor }}</div>
+          {%- endif -%}
+          <span class="caption-large light">{{ block.settings.description | truncatewords: 15 }}</span>
+          {%- render 'price', product: product, price_class: 'light' -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

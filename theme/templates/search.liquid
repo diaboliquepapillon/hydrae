@@ -1,0 +1,98 @@
+<div class="search page-width">
+  <div class="search__header">
+    <h1 class="search__heading h1">
+      {%- if search.performed -%}
+        {{ 'templates.search.title' | t }}
+      {%- else -%}
+        {{ 'general.search.search' | t }}
+      {%- endif -%}
+    </h1>
+    {%- if search.performed -%}
+      <p class="search__results-count">
+        {{ 'templates.search.results_with_count' | t: terms: search.terms, count: search.results_count }}
+      </p>
+    {%- endif -%}
+  </div>
+
+  <form action="{{ routes.search_url }}" method="get" role="search" class="search__form">
+    <div class="field">
+      <input class="search__input field__input" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'general.search.search' | t }}" autofocus>
+      <label class="field__label" for="Search-In-Template">{{ 'general.search.search' | t }}</label>
+      <button class="search__button field__button" aria-label="{{ 'general.search.search' | t }}">
+        {% render 'icon-search' %}
+      </button>
+    </div>
+  </form>
+
+  {%- if search.performed -%}
+    {%- if search.results.size > 0 -%}
+      <div class="search__results">
+        <ul class="grid grid--1-col grid--3-col-tablet grid--4-col-desktop" role="list">
+          {%- for item in search.results -%}
+            <li class="grid__item">
+              {%- case item.object_type -%}
+                {%- when 'product' -%}
+                  {% render 'product-card', product: item, section_id: section.id %}
+                {%- when 'article' -%}
+                  <div class="card-wrapper">
+                    <div class="card">
+                      {%- if item.image -%}
+                        <div class="card__media">
+                          <a href="{{ item.url }}" class="card__link" aria-hidden="true" tabindex="-1">
+                            <img
+                              srcset="{%- if item.image.width >= 165 -%}{{ item.image | image_url: width: 165 }} 165w,{%- endif -%}
+                                      {%- if item.image.width >= 330 -%}{{ item.image | image_url: width: 330 }} 330w,{%- endif -%}
+                                      {%- if item.image.width >= 535 -%}{{ item.image | image_url: width: 535 }} 535w,{%- endif -%}
+                                      {%- if item.image.width >= 750 -%}{{ item.image | image_url: width: 750 }} 750w,{%- endif -%}
+                                      {{ item.image | image_url }} {{ item.image.width }}w"
+                              src="{{ item.image | image_url: width: 535 }}"
+                              sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                              alt="{{ item.image.alt | escape }}"
+                              loading="lazy"
+                              width="{{ item.image.width }}"
+                              height="{{ item.image.height }}"
+                            >
+                          </a>
+                        </div>
+                      {%- endif -%}
+                      <div class="card__content">
+                        <div class="card__information">
+                          <h3 class="card__heading h5">
+                            <a href="{{ item.url }}" class="full-unstyled-link">
+                              {{ item.title | escape }}
+                            </a>
+                          </h3>
+                          <div class="card-information">
+                            <span class="caption-large light">{{ item.published_at | date: format: 'date' }}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                {%- when 'page' -%}
+                  <div class="card-wrapper">
+                    <div class="card">
+                      <div class="card__content">
+                        <div class="card__information">
+                          <h3 class="card__heading h5">
+                            <a href="{{ item.url }}" class="full-unstyled-link">
+                              {{ item.title | escape }}
+                            </a>
+                          </h3>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+              {%- endcase -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- else -%}
+      <div class="search__empty">
+        <p class="search__empty-text">{{ 'templates.search.no_results' | t: terms: search.terms }}</p>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+</div>
+

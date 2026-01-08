@@ -1,0 +1,161 @@
+<div class="science-grid">
+  <div class="page-width">
+    <div class="science-grid__header">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="science-grid__heading h2">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.description != blank -%}
+        <div class="science-grid__description rte">{{ section.settings.description }}</div>
+      {%- endif -%}
+    </div>
+
+    <div class="science-grid__items">
+      {%- for block in section.blocks -%}
+        <div class="science-grid__item" {{ block.shopify_attributes }}>
+          <div class="science-grid__icon">
+            {%- case block.settings.icon -%}
+              {%- when 'anti-inflammatory' -%}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+              {%- when 'energy' -%}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                </svg>
+              {%- when 'focus' -%}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44L2.5 13.5a2.5 2.5 0 0 1 0-3L7.04 2.06A2.5 2.5 0 0 1 9.5 2z"/>
+                  <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44L21.5 13.5a2.5 2.5 0 0 0 0-3L16.96 2.06A2.5 2.5 0 0 0 14.5 2z"/>
+                </svg>
+              {%- else -%}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M12 6v6l4 2"/>
+                </svg>
+            {%- endcase -%}
+          </div>
+          {%- if block.settings.title != blank -%}
+            <h3 class="science-grid__title h5">{{ block.settings.title | escape }}</h3>
+          {%- endif -%}
+          {%- if block.settings.description != blank -%}
+            <div class="science-grid__description-item rte">{{ block.settings.description }}</div>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.learn_more_link != blank -%}
+      <div style="text-align: center; margin-top: 4rem;">
+        <a href="{{ section.settings.learn_more_link }}" class="science-grid__link">
+          {{ section.settings.learn_more_text | default: 'Learn the Science' }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Science Simplified Grid",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "The Science Simplified",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "default": "<p>Discover the proven health benefits of hydrogen-enriched water.</p>",
+      "label": "Description"
+    },
+    {
+      "type": "text",
+      "id": "learn_more_text",
+      "default": "Learn the Science",
+      "label": "Learn More Link Text"
+    },
+    {
+      "type": "url",
+      "id": "learn_more_link",
+      "label": "Learn More Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "anti-inflammatory",
+          "options": [
+            {
+              "value": "anti-inflammatory",
+              "label": "Anti-Inflammatory (Shield)"
+            },
+            {
+              "value": "energy",
+              "label": "Natural Energy (Lightning)"
+            },
+            {
+              "value": "focus",
+              "label": "Cognitive Focus (Brain)"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "default": "Anti-Inflammatory",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "default": "<p>Reduce inflammation at the cellular level for better recovery and wellness.</p>",
+          "label": "Description"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Science Simplified Grid",
+      "blocks": [
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "anti-inflammatory",
+            "title": "Anti-Inflammatory",
+            "description": "<p>Reduce inflammation at the cellular level for better recovery and wellness.</p>"
+          }
+        },
+        {
+          "type": "benefit",
+          "title": "Natural Energy",
+          "settings": {
+            "icon": "energy",
+            "title": "Natural Energy",
+            "description": "<p>Experience sustained energy without the crash of caffeine or sugar.</p>"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "focus",
+            "title": "Cognitive Focus",
+            "description": "<p>Enhance mental clarity and concentration for peak performance.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

@@ -1,0 +1,42 @@
+<article class="article page-width">
+  <div class="article__header">
+    <h1 class="article__title h1">{{ article.title }}</h1>
+    <div class="article__meta">
+      {%- if article.author != blank -%}
+        <span class="article__author">{{ article.author }}</span>
+      {%- endif -%}
+      <span class="article__date">{{ article.published_at | date: format: 'date' }}</span>
+    </div>
+  </div>
+
+  {%- if article.image -%}
+    <div class="article__image">
+      <img
+        srcset="{%- if article.image.width >= 375 -%}{{ article.image | image_url: width: 375 }} 375w,{%- endif -%}
+                {%- if article.image.width >= 750 -%}{{ article.image | image_url: width: 750 }} 750w,{%- endif -%}
+                {%- if article.image.width >= 1100 -%}{{ article.image | image_url: width: 1100 }} 1100w,{%- endif -%}
+                {{ article.image | image_url }} {{ article.image.width }}w"
+        src="{{ article.image | image_url: width: 1100 }}"
+        sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width }}px, 100vw"
+        alt="{{ article.image.alt | escape }}"
+        loading="lazy"
+        width="{{ article.image.width }}"
+        height="{{ article.image.height }}"
+      >
+    </div>
+  {%- endif -%}
+
+  <div class="article__content rte">
+    {{ article.content }}
+  </div>
+
+  {%- if article.tags.size > 0 -%}
+    <div class="article__tags">
+      <span class="article__tags-label">{{ 'blogs.article.tags' | t }}:</span>
+      {%- for tag in article.tags -%}
+        <a href="{{ blog.url }}/tagged/{{ tag | handle }}" class="article__tag">{{ tag }}</a>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</article>
+

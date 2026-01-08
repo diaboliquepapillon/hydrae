@@ -1,0 +1,139 @@
+{%- liquid
+  assign products_to_display = section.settings.products_to_show
+  assign columns_mobile = section.settings.columns_mobile | default: 2
+  assign collection = collections[section.settings.collection] | default: collections.all
+-%}
+
+<div class="featured-collection color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width">
+    <div class="featured-collection__header">
+      {%- if section.settings.title != blank -%}
+        <h2 class="featured-collection__heading h1">
+          {{ section.settings.title | escape }}
+        </h2>
+      {%- endif -%}
+      {%- if section.settings.description != blank -%}
+        <div class="featured-collection__description rte">
+          {{ section.settings.description }}
+        </div>
+      {%- endif -%}
+      {%- if section.settings.show_view_all and section.settings.products_to_show < collection.products_count -%}
+        <a href="{{ collection.url }}" class="button button--secondary">
+          {{ 'sections.featured_collection.view_all' | t }}
+        </a>
+      {%- endif -%}
+    </div>
+
+    <ul class="grid grid--{{ columns_mobile }}-col grid--2-col-tablet grid--4-col-desktop" role="list">
+      {%- for product in collection.products limit: products_to_display -%}
+        <li class="grid__item">
+          {% render 'product-card', product: product, section_id: section.id, show_vendor: section.settings.show_vendor %}
+        </li>
+      {%- else -%}
+        {%- for i in (1..products_to_display) -%}
+          <li class="grid__item">
+            <div class="card-wrapper">
+              <div class="card">
+                <div class="card__inner">
+                  <div class="card__media">
+                    {{ 'product-' | append: i | placeholder_svg_tag: 'placeholder-svg' }}
+                  </div>
+                  <div class="card__content">
+                    <div class="card__information">
+                      <h3 class="card__heading h5">
+                        <a role="link" aria-disabled="true" class="full-unstyled-link">
+                          {{ 'onboarding.product_title' | t }}
+                        </a>
+                      </h3>
+                    </div>
+                  </div>
+                </div>
+                <div class="card__content">
+                  <div class="card__information">
+                    <h3 class="card__heading h5">
+                      <a role="link" aria-disabled="true" class="full-unstyled-link">
+                        {{ 'onboarding.product_title' | t }}
+                      </a>
+                    </h3>
+                    <div class="card-information">
+                      <span class="caption-large light">{{ 'products.product.vendor' | t }}</span>
+                      {% render 'price' %}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+        {%- endfor -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Featured Collection",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Featured Collection",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4,
+      "label": "Maximum products to show"
+    },
+    {
+      "type": "range",
+      "id": "columns_mobile",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 2,
+      "label": "Number of columns on mobile"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "default": true,
+      "label": "Show 'View all' button"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "default": false,
+      "label": "Show vendor"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Collection"
+    }
+  ]
+}
+{% endschema %}
+

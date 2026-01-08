@@ -1,0 +1,88 @@
+<div class="trust-bar">
+  <div class="page-width">
+    <div class="trust-bar__content">
+      {%- if section.settings.show_bpa_free -%}
+        <div class="trust-bar__item">
+          {% render 'icon-shield' %}
+          <span>BPA Free</span>
+        </div>
+      {%- endif -%}
+      {%- if section.settings.show_fda_compliant -%}
+        <div class="trust-bar__item">
+          {% render 'icon-check' %}
+          <span>FDA Compliant Materials</span>
+        </div>
+      {%- endif -%}
+      {%- if section.settings.show_australian_owned -%}
+        <div class="trust-bar__item">
+          {% render 'icon-australia' %}
+          <span>Australian Owned</span>
+        </div>
+      {%- endif -%}
+      {%- if section.settings.show_money_back -%}
+        <div class="trust-bar__item">
+          {% render 'icon-guarantee' %}
+          <span>30-Day Money Back Guarantee</span>
+        </div>
+      {%- endif -%}
+      {%- if section.settings.show_warranty -%}
+        <div class="trust-bar__item">
+          {% render 'icon-warranty' %}
+          <span>{{ section.settings.warranty_text | default: '2 Year Warranty' }}</span>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Trust & Authority Bar",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_bpa_free",
+      "default": true,
+      "label": "Show BPA Free"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_fda_compliant",
+      "default": true,
+      "label": "Show FDA Compliant"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_australian_owned",
+      "default": true,
+      "label": "Show Australian Owned"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_money_back",
+      "default": true,
+      "label": "Show Money Back Guarantee"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_warranty",
+      "default": true,
+      "label": "Show Warranty"
+    },
+    {
+      "type": "text",
+      "id": "warranty_text",
+      "default": "2 Year Warranty",
+      "label": "Warranty Text"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust & Authority Bar"
+    }
+  ]
+}
+{% endschema %}
+

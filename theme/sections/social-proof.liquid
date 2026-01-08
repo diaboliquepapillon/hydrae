@@ -1,0 +1,119 @@
+<div class="social-proof">
+  <div class="page-width">
+    <div class="social-proof__header">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="social-proof__heading h2">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+    </div>
+
+    <div class="social-proof__carousel">
+      {%- for block in section.blocks -%}
+        <div class="social-proof__item" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            <img
+              srcset="{%- if block.settings.image.width >= 375 -%}{{ block.settings.image | image_url: width: 375 }} 375w,{%- endif -%}
+                      {%- if block.settings.image.width >= 750 -%}{{ block.settings.image | image_url: width: 750 }} 750w,{%- endif -%}
+                      {{ block.settings.image | image_url }} {{ block.settings.image.width }}w"
+              src="{{ block.settings.image | image_url: width: 750 }}"
+              sizes="35rem"
+              alt="{{ block.settings.image.alt | escape }}"
+              loading="lazy"
+              width="{{ block.settings.image.width }}"
+              height="{{ block.settings.image.height }}"
+              class="social-proof__image"
+            >
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+          <div class="social-proof__overlay">
+            {%- if block.settings.rating > 0 -%}
+              <div class="social-proof__rating">
+                <span class="social-proof__stars">
+                  {%- for i in (1..5) -%}
+                    {%- if i <= block.settings.rating -%}★{%- else -%}☆{%- endif -%}
+                  {%- endfor -%}
+                </span>
+              </div>
+            {%- endif -%}
+            {%- if block.settings.caption != blank -%}
+              <div class="social-proof__text">{{ block.settings.caption | escape }}</div>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Social Proof Carousel",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Join Thousands of Happy Customers",
+      "label": "Heading"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "User Photo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "User Generated Photo"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "default": 5,
+          "label": "Star Rating"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "default": "Best investment for my health!",
+          "label": "Caption"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Social Proof Carousel",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "caption": "Game changer for my workouts!"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "caption": "Love the energy boost!"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "caption": "Best investment for my health!"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

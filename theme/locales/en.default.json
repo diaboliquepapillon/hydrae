@@ -1,0 +1,107 @@
+{
+  "general": {
+    "meta": {
+      "tags": "Tagged \"{{ tags }}\"",
+      "page": "Page {{ page }}"
+    },
+    "search": {
+      "search": "Search"
+    },
+    "continue_shopping": "Continue shopping",
+    "share": {
+      "share_url": "Share link",
+      "copy_to_clipboard": "Copy link",
+      "close": "Close"
+    }
+  },
+  "sections": {
+    "header": {
+      "cart_count": "{{ count }} items in cart"
+    },
+    "cart": {
+      "title": "Cart",
+      "empty": "Your cart is empty",
+      "subtotals": "Subtotal",
+      "checkout": "Checkout",
+      "update": "Update cart",
+      "remove_title": "Remove {{ title }}",
+      "taxes_included_and_shipping_policy_html": "Taxes included. <a href=\"{{ link }}\">Shipping policy</a>",
+      "taxes_included_but_shipping_at_checkout": "Taxes included. Shipping calculated at checkout",
+      "taxes_and_shipping_policy_at_checkout_html": "Taxes and <a href=\"{{ link }}\">shipping</a> calculated at checkout",
+      "taxes_and_shipping_at_checkout": "Taxes and shipping calculated at checkout",
+      "cart_error": "There was an error while updating your cart. Please try again.",
+      "cart_quantity_error_html": "You can only add {{ quantity }} of this item to your cart."
+    },
+    "featured_collection": {
+      "view_all": "View all"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to cart",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "value_unavailable": "{{ value }} is unavailable",
+      "quantity": {
+        "label": "Quantity",
+        "decrease": "Decrease quantity for {{ product }}",
+        "increase": "Increase quantity for {{ product }}",
+        "input_label": "Quantity for {{ product }}"
+      },
+      "price": {
+        "regular_price": "Regular price",
+        "sale_price": "Sale price",
+        "unit_price": "Unit price"
+      },
+      "share": "Share product"
+    }
+  },
+  "templates": {
+    "cart": {
+      "cart": "Cart"
+    },
+    "search": {
+      "title": "Search",
+      "results_with_count": "{{ count }} results for \"{{ terms }}\"",
+      "no_results": "No results found for \"{{ terms }}\""
+    },
+    "404": {
+      "title": "404 - Page not found",
+      "subtext": "The page you're looking for doesn't exist."
+    }
+  },
+  "accessibility": {
+    "skip_to_text": "Skip to content",
+    "refresh_page": "Refresh page",
+    "link_messages": {
+      "new_window": "Opens in a new window"
+    },
+    "loading": "Loading...",
+    "vendor": "Vendor"
+  },
+  "blogs": {
+    "article": {
+      "read_more": "Read more",
+      "tags": "Tags",
+      "no_articles": "No articles found"
+    }
+  },
+  "newsletter": {
+    "label": "Email address",
+    "button_label": "Subscribe",
+    "success": "Thanks for subscribing!"
+  },
+  "general": {
+    "password_page": {
+      "opening_soon": "Opening soon",
+      "login_form_password_label": "Password",
+      "login_form_password_placeholder": "Enter password",
+      "login_form_submit": "Enter",
+      "admin_link_html": "Are you the store owner? <a href=\"/admin\">Log in here</a>"
+    }
+  },
+  "onboarding": {
+    "product_title": "Product title"
+  }
+}
+
